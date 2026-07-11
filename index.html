@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMPRESS/LAB — Image Compression Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div>
+        <h1>COMPRESS/LAB</h1>
+        <p class="tagline">A bench for measuring what compression costs you.</p>
+      </div>
+    </div>
+    <div class="header-readout">
+      <div><span class="dot">●</span> runs entirely in your browser</div>
+      <div>nothing is uploaded to a server</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="dropzone" class="dropzone">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="dropzone-inner">
+        <svg class="dz-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 16V4M12 4L7 9M12 4l5 5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="dz-title">Drop an image, or click to browse</p>
+        <p class="dz-sub">JPEG · PNG · WebP — analyzed locally, never leaves your device</p>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="controls-bar">
+        <div class="file-meta">
+          <span id="fileName">—</span>
+          <button id="changeFileBtn" type="button">Change image</button>
+        </div>
+
+        <div class="control-group">
+          <label for="formatSelect">Output format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+
+        <div class="control-group quality-control">
+          <label for="qualitySlider">Quality — <span id="qualityValue">80</span>%</label>
+          <input type="range" id="qualitySlider" min="1" max="100" value="80">
+        </div>
+
+        <button id="downloadBtn" class="btn-primary" type="button" disabled>Download compressed</button>
+      </div>
+
+      <div class="compare-stage">
+        <div class="compare-viewport" id="compareViewport">
+          <img id="imgOriginal" class="compare-img" alt="Original">
+          <div class="compare-clip" id="compareClip">
+            <img id="imgCompressed" class="compare-img" alt="Compressed">
+          </div>
+          <div class="compare-divider" id="compareDivider">
+            <div class="divider-handle">⇔</div>
+          </div>
+          <span class="tag tag-left">ORIGINAL</span>
+          <span class="tag tag-right">COMPRESSED</span>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="metric-card">
+          <span class="metric-label">Original size</span>
+          <span class="metric-value" id="metricOriginalSize">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Compressed size</span>
+          <span class="metric-value" id="metricCompressedSize">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Compression ratio</span>
+          <span class="metric-value" id="metricRatio">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Space saved</span>
+          <span class="metric-value" id="metricSaved">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Dimensions</span>
+          <span class="metric-value" id="metricDimensions">—</span>
+        </div>
+        <div class="metric-card quality-card">
+          <span class="metric-label">Estimated quality loss</span>
+          <span class="metric-value" id="metricQuality">—</span>
+          <div class="quality-bar"><div class="quality-bar-fill" id="qualityBarFill"></div></div>
+          <span class="metric-sub" id="metricPSNR"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Drag the divider to compare · adjust quality to trade size for fidelity</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
